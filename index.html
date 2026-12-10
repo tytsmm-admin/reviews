@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +13,7 @@
     content="Thank you for traveling with San Miguel Mágico. Share your experience on Google or Tripadvisor.">
 
   <style>
+
     :root {
       --navy: #142B49;
       --navy-light: #233F61;
@@ -31,12 +33,16 @@
     body {
       min-height: 100vh;
       min-height: 100svh;
+
       display: flex;
       align-items: center;
       justify-content: center;
+
       padding: 35px 22px;
+
       background: var(--background);
       color: var(--text);
+
       font-family: Arial, Helvetica, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -52,43 +58,46 @@
 
     .company-logo {
       display: block;
-      width: 125px;
-      height: 100px;
-      object-fit: contain;
-      margin: 0 auto 17px;
-    }
 
-    .brand-subtitle {
-      color: var(--navy);
-      font-size: 10px;
-      letter-spacing: 3px;
-      font-weight: 600;
-      text-transform: uppercase;
+      width: 190px;
+      height: 155px;
+
+      object-fit: contain;
+
+      margin: 0 auto 5px;
     }
 
     .divider {
       width: 42px;
       height: 1px;
+
       background: #AAB6C5;
-      margin: 29px auto 30px;
+
+      margin: 22px auto 30px;
     }
 
     /* INTRODUCTION */
 
     h1 {
       font-family: Georgia, 'Times New Roman', serif;
+
       font-size: clamp(27px, 7vw, 34px);
       font-weight: normal;
       line-height: 1.3;
+
       color: var(--navy);
+
       margin-bottom: 15px;
     }
 
     .intro {
       max-width: 340px;
+
       margin: 0 auto 34px;
+
       font-size: 14px;
       line-height: 1.8;
+
       color: var(--muted);
     }
 
@@ -97,12 +106,15 @@
     .review-button {
       display: flex;
       align-items: center;
+
       width: 100%;
       min-height: 86px;
+
       padding: 15px 18px;
       margin-bottom: 14px;
 
       background: var(--white);
+
       border: 1px solid var(--border);
       border-radius: 8px;
 
@@ -115,7 +127,9 @@
 
     .review-button:hover {
       border-color: var(--navy);
+
       transform: translateY(-2px);
+
       box-shadow: 0 7px 20px rgba(20,43,73,.07);
     }
 
@@ -129,8 +143,11 @@
     .platform-logo {
       width: 52px;
       height: 52px;
+
       flex-shrink: 0;
+
       object-fit: contain;
+
       margin-right: 17px;
     }
 
@@ -141,22 +158,29 @@
 
     .button-title {
       display: block;
+
       color: var(--navy);
+
       font-size: 15px;
       font-weight: 600;
+
       margin-bottom: 6px;
     }
 
     .button-description {
       display: block;
+
       color: var(--muted);
+
       font-size: 11px;
       line-height: 1.5;
     }
 
     .arrow {
       color: var(--navy);
+
       font-size: 22px;
+
       margin-left: 10px;
     }
 
@@ -165,25 +189,38 @@
     footer {
       margin-top: 37px;
       padding-top: 24px;
+
       border-top: 1px solid var(--border);
     }
 
     .thank-you {
       font-family: Georgia, 'Times New Roman', serif;
+
       font-size: 17px;
+
       color: var(--navy);
     }
 
     .location {
       margin-top: 15px;
+
       font-size: 9px;
       letter-spacing: 2px;
+
       color: #929CAB;
     }
 
+    /* MOBILE */
+
     @media (max-width: 380px) {
+
       body {
         padding: 28px 17px;
+      }
+
+      .company-logo {
+        width: 175px;
+        height: 145px;
       }
 
       h1 {
@@ -195,6 +232,8 @@
       }
     }
 
+    /* ACCESSIBILITY */
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -202,7 +241,9 @@
         transition: none !important;
       }
     }
+
   </style>
+
 </head>
 
 <body>
@@ -210,6 +251,7 @@
   <main class="container">
 
     <!-- COMPANY LOGO -->
+
     <header>
 
       <img
@@ -217,10 +259,6 @@
         alt="San Miguel Mágico"
         class="company-logo"
       >
-
-      <div class="brand-subtitle">
-        TRANSPORTATION & TOURS
-      </div>
 
     </header>
 
@@ -269,7 +307,9 @@
 
       </span>
 
-      <span class="arrow" aria-hidden="true">↗</span>
+      <span class="arrow" aria-hidden="true">
+        ↗
+      </span>
 
     </a>
 
@@ -301,7 +341,9 @@
 
       </span>
 
-      <span class="arrow" aria-hidden="true">↗</span>
+      <span class="arrow" aria-hidden="true">
+        ↗
+      </span>
 
     </a>
 
@@ -322,4 +364,5 @@
   </main>
 
 </body>
+
 </html>
