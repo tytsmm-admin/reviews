@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#142B49">
 
-  <title>San Miguel Mágico | Reviews</title>
+  <title>San Miguel Mágico | Reviews & rides</title>
 
   <meta name="description"
     content="Thank you for traveling with San Miguel Mágico. Share your experience on Google or Tripadvisor.">
@@ -210,6 +210,140 @@
       color: #929CAB;
     }
 
+    /* BOOKING: the third option and its form */
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .review-button.book {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .book .button-title,
+    .book .button-description,
+    .book .arrow,
+    .book .platform-mark {
+      color: var(--white);
+    }
+
+    .platform-mark {
+      width: 52px;
+      margin-right: 17px;
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      margin-top: 7px;
+      padding: 12px 14px;
+      font: 16px Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid #8893A5;
+      border-radius: 8px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    .send:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .phone {
+      display: flex;
+      gap: 10px;
+    }
+
+    .phone label:first-child {
+      flex: 0 0 110px;
+    }
+
+    .phone label:last-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .send {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--navy);
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .send:disabled {
+      opacity: .6;
+    }
+
+    .error {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #9B2C1F;
+    }
+
+    .trap {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .whatsapp {
+      display: block;
+      margin-top: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .fine {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #5F6A7D;
+    }
+
+    .fine a {
+      color: inherit;
+    }
+
     /* MOBILE */
 
     @media (max-width: 380px) {
@@ -263,6 +397,8 @@
     </header>
 
     <div class="divider"></div>
+
+    <div id="reviews">
 
     <!-- INTRODUCTION -->
 
@@ -347,6 +483,84 @@
 
     </a>
 
+    <!-- BOOK A RIDE -->
+
+    <a class="review-button book" href="#book">
+      <span class="platform-mark" aria-hidden="true">→</span>
+      <span class="button-info">
+        <span class="button-title">Book your next ride</span>
+        <span class="button-description">Your return trip, a tour or a transfer</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    </div>
+
+    <!-- BOOKING FORM -->
+
+    <section id="book" hidden>
+
+      <h1>Tell us your idea.</h1>
+
+      <p class="intro">
+        A return trip, a transfer, a tour or an event. Write it in your own words and our team will answer you.
+      </p>
+
+      <form id="ride" novalidate>
+
+        <label>Your idea, in your own words
+          <textarea name="message" maxlength="2000" placeholder="For example: we need a ride to the airport on Friday, two people and three bags."></textarea>
+        </label>
+
+        <label>Your name
+          <input name="name" autocomplete="name" maxlength="120">
+        </label>
+
+        <label>How should we answer you
+          <select name="contactMethod">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="sms">Text message</option>
+            <option value="call">Phone call</option>
+            <option value="email">Email</option>
+          </select>
+        </label>
+
+        <div class="phone" id="by-phone">
+          <label>Country code
+            <input name="contactLada" inputmode="numeric" autocomplete="tel-country-code" maxlength="5" placeholder="+1">
+          </label>
+          <label>Phone number
+            <input name="phone" type="tel" autocomplete="tel-national" maxlength="40">
+          </label>
+        </div>
+
+        <label id="by-email" hidden>Your email
+          <input name="email" type="email" autocomplete="email" maxlength="200">
+        </label>
+
+        <input class="trap" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <button class="send" type="submit">Send my request</button>
+
+      </form>
+
+      <p class="intro" id="done" role="status" hidden>
+        Thank you. Your request was sent. If you do not hear from us soon, please write to us on WhatsApp.
+      </p>
+
+      <a class="whatsapp" id="whatsapp" href="https://wa.me/524151054985" target="_blank" rel="noopener noreferrer">
+        Or write to us on WhatsApp
+      </a>
+
+      <p class="fine">
+        We use your details only to answer this request.
+        <a href="https://tripsanmiguel.com/policies/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+      </p>
+
+    </section>
+
     <!-- FOOTER -->
 
     <footer>
@@ -362,6 +576,95 @@
     </footer>
 
   </main>
+
+  <script>
+    /*
+     * Two views in one page: the reviews, and the booking form at #book (the button and every QR code).
+     * Requests go to the website's intake, which tells the team on Telegram and records them in Atlas.
+     * It is sent as a plain "no-cors" request, so it works without any change on that server. The browser
+     * cannot read the answer then: it only knows whether the request left the phone.
+     */
+    (function () {
+      var ENDPOINT = 'https://tripsanmiguel.com/api/inquiry';
+
+      var reviews = document.getElementById('reviews');
+      var book = document.getElementById('book');
+      var form = document.getElementById('ride');
+      var error = document.getElementById('error');
+      var whatsapp = document.getElementById('whatsapp');
+      var method = form.elements.contactMethod;
+
+      function show() {
+        var booking = location.hash === '#book';
+        reviews.hidden = booking;
+        book.hidden = !booking;
+        if (booking) window.scrollTo(0, 0);
+      }
+      window.addEventListener('hashchange', show);
+      show();
+
+      method.addEventListener('change', function () {
+        var email = method.value === 'email';
+        document.getElementById('by-email').hidden = !email;
+        document.getElementById('by-phone').hidden = email;
+      });
+
+      // WhatsApp carries what they already wrote, and where they scanned the code.
+      whatsapp.addEventListener('click', function () {
+        var text = 'Hi. ' +
+          (form.elements.message.value.trim() || 'I would like to book a ride.');
+        whatsapp.href = 'https://wa.me/524151054985?text=' + encodeURIComponent(text);
+      });
+
+      function fail(text) {
+        error.textContent = text;
+        error.hidden = false;
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        error.hidden = true;
+
+        var v = function (name) { return form.elements[name].value.trim(); };
+        var email = method.value === 'email';
+
+        if (v('message').length < 4) return fail('Tell us a little about your trip.');
+        if (v('name').length < 2) return fail('Write your name.');
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return fail('Check your email address.');
+        if (!email && !v('contactLada').replace(/\D/g, '')) return fail('Add your country code, for example 1 or 52.');
+        if (!email && v('phone').length < 7) return fail('Write your phone number.');
+
+        var button = form.querySelector('.send');
+        button.disabled = true;
+        button.textContent = 'Sending...';
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({
+            message: v('message'),
+            name: v('name'),
+            contactMethod: method.value,
+            contactLada: email ? '' : v('contactLada'),
+            phone: email ? '' : v('phone'),
+            email: email ? v('email') : '',
+            referralSource: 'other',
+            referralName: 'QR',
+            company: v('company'),
+            locale: 'en'
+          })
+        }).then(function () {
+          form.hidden = true;
+          document.getElementById('done').hidden = false;
+        }).catch(function () {
+          button.disabled = false;
+          button.textContent = 'Send my request';
+          fail('Your request was not sent. Please tap the WhatsApp button below.');
+        });
+      });
+    })();
+  </script>
 
 </body>
 
