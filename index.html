@@ -388,11 +388,13 @@
 
     <header>
 
-      <img
+      <a href="https://tripsanmiguel.com" aria-label="Go to the San Miguel Mágico website">
+        <img
         src="./logo.png"
         alt="San Miguel Mágico"
         class="company-logo"
       >
+      </a>
 
     </header>
 
@@ -565,8 +567,12 @@
 
     <footer>
 
-      <p class="thank-you">
+      <p class="thank-you" id="bye">
         We hope you enjoyed the journey.
+      </p>
+
+      <p class="thank-you" id="tagline" hidden>
+        Arrive relaxed. Depart inspired.
       </p>
 
       <p class="location">
@@ -598,6 +604,8 @@
         var booking = location.hash === '#book';
         reviews.hidden = booking;
         book.hidden = !booking;
+        document.getElementById('bye').hidden = booking;
+        document.getElementById('tagline').hidden = !booking;
         if (booking) window.scrollTo(0, 0);
       }
       window.addEventListener('hashchange', show);
